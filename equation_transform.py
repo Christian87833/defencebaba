@@ -88,7 +88,7 @@ class Test(Scene):
 
         self.play(FadeOut(grid, shaft, tip, x_label), run_time=2)
         self.wait(2)
-        self.play(scene.animate.shift(LEFT*3), run_time=2)
+        self.play(scene.animate.shift(LEFT*4), run_time=2)
 
         start_winkel = MathTex(r"\text{Startwinkel:} \quad 0^{\circ}",
                                font_size=42).move_to([2,2,0])
@@ -108,7 +108,7 @@ class Test(Scene):
             angle = TAU * fraction  # TAU = 2π radians
 
             # Update position
-            x = radius * np.sin(angle) - 3
+            x = radius * np.sin(angle) - 4
             y = radius * np.cos(angle)
             mob.move_to([x, y, 0])
 
@@ -158,10 +158,37 @@ class Test(Scene):
 
         partial_curve.add_updater(update_curve)
         self.wait(total_length / speed)
-
         pedal.remove_updater(update_pedal)
+
+        self.play(FadeOut(start_winkel, end_winkel))
         self.wait(1)
-        self.play(FadeOut(a, start_winkel, end_winkel, partial_curve),
+        # Your bullet text
+        items = [
+            "Wann startet der Ton?",
+            "Wie lange spielt der Ton?",
+        ]
+
+        # Create Text objects with bullets
+        bullet_points = VGroup(
+            *[
+                MarkupText(f"• {line}", font_size=25, color=WHITE)
+                for line in items
+            ]
+        ).arrange(DOWN, aligned_edge=LEFT, buff=0.4)
+
+        # Position list
+        bullet_points.to_edge(RIGHT)
+
+        header0 = Text("Was für Informationen sind nötig für die "
+                       "Tongenerierung?").scale(
+            0.6).move_to([0,
+                                                                      3, 0])
+        self.play(Write(header0))
+        self.play(FadeIn(bullet_points, shift=LEFT))
+
+        self.wait(4)
+
+        self.play(FadeOut(a, partial_curve, bullet_points, header0),
                   run_time=1)
 
         self.wait(3)
@@ -170,7 +197,7 @@ class Test(Scene):
                                                                          3,0])
         self.play(Write(header1))
 
-        sensor = Circle(0.1, color=YELLOW, fill_opacity=1).move_to([-0.5,
+        sensor = Circle(0.1, color=YELLOW, fill_opacity=1).move_to([-1.5,
                                                                       0,0])
 
         sensor_label = Text("Reed-Sensor").scale(0.5).next_to(sensor, RIGHT)
@@ -299,9 +326,31 @@ class Test(Scene):
         scene2 = VGroup(t_0, t_1, t_1_lable, t_0_lable, formlar1, line)
         self.play(scene2.animate.shift(RIGHT*4))
 
-        self.play(FadeIn(c), FadeIn(a), FadeIn(sensor))
+        self.play(FadeIn(c), FadeIn(a), FadeIn(sensor), FadeOut(header1))
 
         self.wait(3)
+        a1 = Arc(2.5, TAU, -TAU * 3 / 4, color=RED, stroke_width=15).shift(
+            [-4,0,0])
+        self.play(Create(a1), run_time=3)
+
+        formlar2 = MathTex(r"t_w = \Delta_{\mathrm{cw}}(\phi_{\mathrm{"
+                           r"sensor}}, "
+                           r"\phi_{\mathrm{sw}}) \cdot v",
+                           color=RED).shift(UP*3).shift(RIGHT*3)
+        self.play(Write(formlar2))
+
+        self.wait(3)
+
+        a2 = Arc(2.2, TAU*1/4, -TAU * 1 / 2, color=GREEN,
+                 stroke_width=15).shift(
+            [-4, 0, 0])
+        self.play(Create(a2), run_time=3)
+
+        formlar3 = MathTex(r"t_d = \Delta_{\mathrm{cw}}(\phi_{\mathrm{"
+                           r"sw}}, "
+                           r"\phi_{\mathrm{ew}}) \cdot v",
+                           color=GREEN).shift(UP * 1.5).shift(RIGHT * 3)
+        self.play(Write(formlar3))
 
         self.wait(3)
 
