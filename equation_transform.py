@@ -323,20 +323,26 @@ class Test(Scene):
         formlar1 = MathTex(r"v = \frac{t_n - t_{n-1}}{360}", color=YELLOW)
         self.play(Write(formlar1))
         self.wait(3)
-        scene2 = VGroup(t_0, t_1, t_1_lable, t_0_lable, formlar1, line)
-        self.play(scene2.animate.shift(RIGHT*4))
+        scene2 = VGroup(t_0, t_1, t_1_lable, t_0_lable, line)
+        self.play(scene2.animate.shift(RIGHT*4), formlar1.animate.shift(
+            RIGHT*5).shift(DOWN*1.5))
 
         self.play(FadeIn(c), FadeIn(a), FadeIn(sensor), FadeOut(header1))
+
+        formlar4 = MathTex(r"\Delta_{\mathrm{cw}}(\alpha, \beta}) = (\beta - "
+                           r"\alpha + 360) \mathrm{ mod } 360",
+                           color=WHITE).shift(RIGHT * 3).shift(UP*3)
+        self.play(Write(formlar4))
 
         self.wait(3)
         a1 = Arc(2.5, TAU, -TAU * 3 / 4, color=RED, stroke_width=15).shift(
             [-4,0,0])
         self.play(Create(a1), run_time=3)
 
-        formlar2 = MathTex(r"t_w = \Delta_{\mathrm{cw}}(\phi_{\mathrm{"
-                           r"sensor}}, "
-                           r"\phi_{\mathrm{sw}}) \cdot v",
-                           color=RED).shift(UP*3).shift(RIGHT*3)
+        formlar2 = MathTex(r"t_w = \Delta_{\mathrm{cw}}(\mathrm{"
+                           r"Sensor}, "
+                           r"\mathrm{Sw}) \cdot v",
+                           color=RED).shift(UP*1.5).shift(RIGHT*3)
         self.play(Write(formlar2))
 
         self.wait(3)
@@ -346,11 +352,25 @@ class Test(Scene):
             [-4, 0, 0])
         self.play(Create(a2), run_time=3)
 
-        formlar3 = MathTex(r"t_d = \Delta_{\mathrm{cw}}(\phi_{\mathrm{"
-                           r"sw}}, "
-                           r"\phi_{\mathrm{ew}}) \cdot v",
-                           color=GREEN).shift(UP * 1.5).shift(RIGHT * 3)
+        formlar3 = MathTex(r"t_d = \Delta_{\mathrm{cw}}(\mathrm{"
+                           r"Sw}, "
+                           r"\mathrm{Ew}) \cdot v",
+                           color=GREEN).shift(RIGHT * 3)
         self.play(Write(formlar3))
 
         self.wait(3)
 
+        self.play(FadeOut(scene2), FadeOut(formlar1),
+                  FadeOut(formlar4), FadeOut(sensor),
+                  FadeOut(c), FadeOut(a),
+                  FadeOut(a1), FadeOut(a2))
+
+        self.wait(3)
+
+        formlar2_simple = MathTex(r"t_w", color=RED).shift(LEFT * 2).scale(2)
+        formlar3_simple = MathTex(r"t_d", color=GREEN).shift(RIGHT *
+                                                             2).scale(2)
+        self.play(Transform(formlar3, formlar3_simple),
+                  Transform(formlar2, formlar2_simple))
+
+        self.wait(3)
